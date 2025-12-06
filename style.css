@@ -1,0 +1,65 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e8ecf300, #000000);
+      padding: 40px;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(6, 200px);
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(87, 85, 85, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 80%;
+      height: 80%;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .title {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* Bento Spans */ 
+    .card1 { grid-column: span 3; grid-row: span 2; }
+    .card2 { grid-column: span 2; }
+    .card3 { grid-column: span 1; grid-row: span 2; }
+    .card4 { grid-column: span 2; grid-row: 2; }
+    .card5 { grid-column: span 3; grid-row: span 1; }
+    .card6 { grid-column: span 6; height: 300px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-container { grid-template-columns: repeat(3, 1fr); }
+      .card1, .card2, .card3, .card6 { grid-column: span 3; }
+      .card4, .card5 { grid-column: span 1; }
+    }
+
+    @media (max-width: 600px) {
+      .grid-container { grid-template-columns: 1fr; }
+      .card1, .card2, .card3, .card4, .card5, .card6 { grid-column: span 1; }
+    }
